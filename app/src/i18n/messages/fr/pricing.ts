@@ -3,6 +3,8 @@ import { plural } from '../../catalog';
 /** Formules et crédits. Les crédits servent aux fonctions IA ; enregistrer et cuisiner reste gratuit. */
 export default {
   hero: {
+    needs: plural({ one: 'Il faut {count} crédit — vous en avez {have}.', other: 'Il faut {count} crédits — vous en avez {have}.' }),
+    refills: 'Les crédits de votre formule se renouvellent le {date}.',
     title: 'Cuisinez plus avec Chef',
     notEnough: 'Pas assez de crédits',
     outOfCredits: 'Vous n’avez plus de crédits',

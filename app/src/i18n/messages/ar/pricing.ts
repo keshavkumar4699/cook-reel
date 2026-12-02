@@ -2,6 +2,8 @@ import { plural } from '../../catalog';
 
 export default {
   hero: {
+    needs: plural({ zero: 'يتطلب هذا {count} نقطة، ولديك {have}.', one: 'يتطلب هذا {count} نقطة، ولديك {have}.', two: 'يتطلب هذا {count} نقطة، ولديك {have}.', few: 'يتطلب هذا {count} نقطة، ولديك {have}.', many: 'يتطلب هذا {count} نقطة، ولديك {have}.', other: 'يتطلب هذا {count} نقطة، ولديك {have}.' }),
+    refills: 'تتجدد نقاط خطتك في {date}.',
     title: 'المزيد من الطبخ مع شيف',
     notEnough: 'النقاط غير كافية',
     outOfCredits: 'نفدت نقاطك',

@@ -3,6 +3,8 @@ import { plural } from '../../catalog';
 /** Plans and credits screen. Credits are what AI features spend; saving and cooking are always free. */
 export default {
   hero: {
+    needs: plural({ other: 'これには{count}クレジットが必要です（残り{have}）。' }),
+    refills: 'プランのクレジットは{date}に補充されます。',
     title: 'シェフともっと料理を',
     notEnough: 'クレジットが足りません',
     outOfCredits: 'クレジットがなくなりました',

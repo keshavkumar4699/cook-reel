@@ -23,6 +23,7 @@ import { purchases, type StorePackage } from '@/native/purchases';
 import { useSession } from '@/state/session';
 import { toast } from '@/state/toast';
 import { GUTTER, radius, shadow, useTheme } from '@/theme';
+import { formatDate } from '@/lib/dates';
 
 type Period = 'monthly' | 'yearly';
 
@@ -40,7 +41,8 @@ function storePackageFor(plan: Plan, period: Period, packages: StorePackage[]) {
 export default function Pricing() {
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
-  const { reason } = useLocalSearchParams<{ reason?: string }>();
+  const { reason, required } = useLocalSearchParams<{ reason?: string; required?: string }>();
+  const needed = Number(required) || 0;
   const pricing = usePricing();
   const status = useSession((s) => s.status);
   const balance = useSession((s) => s.balance);
@@ -91,7 +93,7 @@ export default function Pricing() {
       toast(t('pricing.toasts.done', { count: fresh.total }), { tone: 'success' });
       if (router.canGoBack()) router.back();
     } catch (error) {
-      handleApiError(error, 'pricing.errors.purchaseFailed');
+      handleApiError(error, 'pricing.errors.purchaseFailed', { support: 'purchase failed' });
     } finally {
       setBuying(null);
     }
@@ -104,7 +106,7 @@ export default function Pricing() {
       setBalance(fresh);
       toast(t('pricing.toasts.restored'), { tone: 'success' });
     } catch (error) {
-      handleApiError(error, 'pricing.errors.restoreFailed');
+      handleApiError(error, 'pricing.errors.restoreFailed', { support: 'restore purchases failed' });
     }
   };
 
@@ -131,6 +133,24 @@ export default function Pricing() {
             <Txt variant="body" color="textMuted" style={{ marginTop: 8 }}>
               {reason === 'credits' ? t('pricing.hero.bodyOut') : t('pricing.hero.body')}
             </Txt>
+            {reason === 'credits' && balance ? (
+              // Exactly where the cook stands: what this needs, what they have, and when more arrives.
+              <View style={[styles.status, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <Icon name="flash" size={16} color={colors.saffron} />
+                <View style={{ flex: 1 }}>
+                  {needed ? (
+                    <Txt variant="subheadStrong">{t('pricing.hero.needs', { count: needed, have: balance.total })}</Txt>
+                  ) : (
+                    <Txt variant="subheadStrong">{t('pricing.creditsLeft', { count: balance.total })}</Txt>
+                  )}
+                  {balance.planId && balance.nextRefillAt ? (
+                    <Txt variant="footnote" color="textMuted">
+                      {t('pricing.hero.refills', { date: formatDate(new Date(balance.nextRefillAt)) })}
+                    </Txt>
+                  ) : null}
+                </View>
+              </View>
+            ) : null}
           </Animated.View>
         </LinearGradient>
 
@@ -314,6 +334,7 @@ export default function Pricing() {
 
 const styles = StyleSheet.create({
   hero: { paddingHorizontal: GUTTER, paddingBottom: 24 },
+  status: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, padding: 12, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth },
   heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   body: { paddingHorizontal: GUTTER },
   plan: { borderRadius: radius.lg, borderWidth: 2, padding: 16, overflow: 'hidden' },

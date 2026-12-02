@@ -52,7 +52,13 @@ export default {
     /** Under a recipe saved to cook later. */
     cookLater: 'Cook later',
   },
+  toasts: {
+    /** Toast with an Undo button after removing a meal from the plan. */
+    removed: 'Removed from your plan',
+  },
   shopping: {
+    itemRemoved: '{name} removed',
+    cleared: plural({ one: '{count} ticked item cleared', other: '{count} ticked items cleared' }),
     addPlaceholder: 'Add an item…',
     /** Ticked items out of all items: "2 of 10 items". */
     progress: plural({ one: '{done} of {count} item', other: '{done} of {count} items' }),

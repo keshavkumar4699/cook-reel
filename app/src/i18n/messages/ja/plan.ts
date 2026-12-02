@@ -35,7 +35,13 @@ export default {
     searchPlaceholder: 'レシピ帳を検索',
     cookLater: 'あとで作る',
   },
+  toasts: {
+    /** Toast with an Undo button after removing a meal from the plan. */
+    removed: '献立から外しました',
+  },
   shopping: {
+    itemRemoved: '{name}を削除しました',
+    cleared: plural({ other: 'チェック済みの{count}件を削除しました' }),
     addPlaceholder: 'アイテムを追加…',
     progress: plural({ other: '{count}点中{done}点' }),
     clearTicked: 'チェック済みを削除',

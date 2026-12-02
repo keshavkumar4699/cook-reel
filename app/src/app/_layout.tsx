@@ -15,6 +15,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { OfflineBanner } from '@/components/OfflineBanner';
 import { ToastHost } from '@/components/ui/ToastHost';
 import { isRTL, reloadIfDeviceLanguageChanged, syncLayoutDirection } from '@/i18n';
 import { useImports } from '@/state/imports';
@@ -111,6 +112,7 @@ export default function RootLayout() {
             <Stack.Screen name="pricing" options={{ presentation: 'modal' }} />
             <Stack.Screen name="cook/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade', contentStyle: { backgroundColor: '#0B0908' } }} />
           </Stack>
+          <OfflineBanner />
           <ToastHost />
         </ThemeProvider>
       </SafeAreaProvider>

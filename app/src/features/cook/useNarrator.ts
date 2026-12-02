@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioStatus } from 'expo-audio';
 import * as Speech from 'expo-speech';
-import { t, type AppLanguage } from '@/i18n';
+import { intlLocale, t, type AppLanguage } from '@/i18n';
 import { bestDeviceVoice } from '@/features/speech/deviceVoice';
 import {
   cancelPrefetch,
@@ -9,6 +9,7 @@ import {
   loadClip,
   naturalVoiceBlocked,
   naturalVoiceInfo,
+  naturalVoiceReturnsAt,
   noteSpeechFailure,
   prefetchClips,
   type SpeechRequest,
@@ -173,7 +174,14 @@ export function useNarrator({ rate, language, listening = false }: { rate: numbe
       const today = new Date().toISOString().slice(0, 10);
       if (limitToastDay !== today) {
         limitToastDay = today;
-        toast(t('common.errors.speechLimit'), { durationMs: 5000 });
+        // Say exactly when it's back, in the cook's own time.
+        let time = '';
+        try {
+          time = naturalVoiceReturnsAt().toLocaleTimeString(intlLocale(), { hour: 'numeric', minute: '2-digit' });
+        } catch {
+          time = naturalVoiceReturnsAt().toTimeString().slice(0, 5);
+        }
+        toast(t('common.errors.speechLimitUntil', { time }), { durationMs: 6000 });
       }
     }
   }, []);

@@ -12,12 +12,16 @@ interface KitchenState {
   shopping: Record<string, ShoppingItem>;
   hydrate(): Promise<void>;
   addToPlan(entry: Omit<PlanEntry, 'id'>): void;
-  removeFromPlan(id: string): void;
+  /** Removes a plan entry and returns it, so it can be put back. */
+  removeFromPlan(id: string): PlanEntry | undefined;
+  /** Puts back plan entries or shopping items that were removed (undo). */
+  restorePlan(entries: PlanEntry[]): void;
+  restoreItems(items: ShoppingItem[]): void;
   addRecipesToShopping(items: { recipe: Recipe; servings: number }[]): number;
   addManualItem(name: string): void;
   toggleItem(id: string): void;
-  removeItem(id: string): void;
-  clearChecked(): void;
+  removeItem(id: string): ShoppingItem | undefined;
+  clearChecked(): ShoppingItem[];
 }
 
 export const useKitchen = create<KitchenState>()((set, get) => ({
@@ -41,11 +45,23 @@ export const useKitchen = create<KitchenState>()((set, get) => ({
   },
 
   removeFromPlan(id) {
+    const removed = get().plan[id];
     set((s) => {
       const { [id]: _removed, ...rest } = s.plan;
       return { plan: rest };
     });
     void docstore.remove('plan', id).catch(() => undefined);
+    return removed;
+  },
+
+  restorePlan(entries) {
+    set((s) => ({ plan: { ...s.plan, ...Object.fromEntries(entries.map((e) => [e.id, e])) } }));
+    void docstore.putMany('plan', entries).catch(() => undefined);
+  },
+
+  restoreItems(items) {
+    set((s) => ({ shopping: { ...s.shopping, ...Object.fromEntries(items.map((i) => [i.id, i])) } }));
+    void docstore.putMany('shopping', items).catch(() => undefined);
   },
 
   addRecipesToShopping(items) {
@@ -85,17 +101,21 @@ export const useKitchen = create<KitchenState>()((set, get) => ({
   },
 
   removeItem(id) {
+    const removed = get().shopping[id];
     set((s) => {
       const { [id]: _removed, ...rest } = s.shopping;
       return { shopping: rest };
     });
     void docstore.remove('shopping', id).catch(() => undefined);
+    return removed;
   },
 
   clearChecked() {
-    const checked = Object.values(get().shopping).filter((i) => i.checked).map((i) => i.id);
+    const removed = Object.values(get().shopping).filter((i) => i.checked);
+    const checked = removed.map((i) => i.id);
     set((s) => ({ shopping: Object.fromEntries(Object.entries(s.shopping).filter(([id]) => !checked.includes(id))) }));
     void docstore.removeMany('shopping', checked).catch(() => undefined);
+    return removed;
   },
 }));
 

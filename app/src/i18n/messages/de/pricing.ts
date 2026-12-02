@@ -3,6 +3,8 @@ import { plural } from '../../catalog';
 /** Plans and credits screen. Credits are what AI features spend; saving and cooking are always free. */
 export default {
   hero: {
+    needs: plural({ one: 'Dafür brauchst du {count} Credit – du hast {have}.', other: 'Dafür brauchst du {count} Credits – du hast {have}.' }),
+    refills: 'Deine Plan-Credits werden am {date} aufgefüllt.',
     title: 'Mehr kochen mit Chef',
     notEnough: 'Nicht genug Credits',
     outOfCredits: 'Deine Credits sind aufgebraucht',

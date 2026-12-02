@@ -19,6 +19,7 @@ export default {
     mealPrep: '作り置き',
   },
   collections: {
+    deleted: '「{name}」を削除しました',
     new: '新しいコレクション',
     delete: 'コレクションを削除',
   },

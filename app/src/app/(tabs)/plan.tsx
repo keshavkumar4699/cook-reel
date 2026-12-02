@@ -25,7 +25,7 @@ import { useTabBarSpace } from '@/lib/useBottomSpace';
 import { MEAL_SLOTS, useKitchen } from '@/state/kitchen';
 import { useLibrary } from '@/state/library';
 import { useProfile } from '@/state/profile';
-import { toast } from '@/state/toast';
+import { toast, undoToast } from '@/state/toast';
 import { GUTTER, radius, useTheme } from '@/theme';
 
 function RecipePicker({ visible, onClose, onPick }: { visible: boolean; onClose: () => void; onPick: (r: Recipe) => void }) {
@@ -61,6 +61,11 @@ function MealPlan() {
   const plan = useKitchen((s) => s.plan);
   const addToPlan = useKitchen((s) => s.addToPlan);
   const removeFromPlan = useKitchen((s) => s.removeFromPlan);
+  const restorePlan = useKitchen((s) => s.restorePlan);
+  const removeEntry = (id: string) => {
+    const removed = removeFromPlan(id);
+    if (removed) undoToast(t('plan.toasts.removed'), () => restorePlan([removed]), t('common.actions.undo'));
+  };
   const addRecipesToShopping = useKitchen((s) => s.addRecipesToShopping);
   const recipes = useLibrary((s) => s.recipes);
   const targets = useProfile((s) => s.profile);
@@ -162,7 +167,7 @@ function MealPlan() {
                     <RecipeRow
                       recipe={recipes[entry.recipeId]!}
                       subtitle={t('common.counts.servings', { count: entry.servings })}
-                      trailing={<IconButton icon="close" label={t('plan.removeFromPlan')} variant="ghost" size={30} iconSize={16} onPress={() => removeFromPlan(entry.id)} />}
+                      trailing={<IconButton icon="close" label={t('plan.removeFromPlan')} variant="ghost" size={30} iconSize={16} onPress={() => removeEntry(entry.id)} />}
                     />
                   </Animated.View>
                 ))}
@@ -199,6 +204,16 @@ function ShoppingList() {
   const toggleItem = useKitchen((s) => s.toggleItem);
   const removeItem = useKitchen((s) => s.removeItem);
   const clearChecked = useKitchen((s) => s.clearChecked);
+  const restoreItems = useKitchen((s) => s.restoreItems);
+  const undo = t('common.actions.undo');
+  const removeOne = (id: string) => {
+    const removed = removeItem(id);
+    if (removed) undoToast(t('plan.shopping.itemRemoved', { name: removed.name }), () => restoreItems([removed]), undo);
+  };
+  const clearTicked = () => {
+    const removed = clearChecked();
+    if (removed.length) undoToast(t('plan.shopping.cleared', { count: removed.length }), () => restoreItems(removed), undo);
+  };
   const addManualItem = useKitchen((s) => s.addManualItem);
   const [text, setText] = useState('');
 
@@ -229,7 +244,7 @@ function ShoppingList() {
             <Txt variant="subheadStrong" color="textMuted">
               {t('plan.shopping.progress', { done, count: items.length })}
             </Txt>
-            {done ? <Button label={t('plan.shopping.clearTicked')} variant="ghost" size="sm" icon="trash-outline" onPress={clearChecked} /> : null}
+            {done ? <Button label={t('plan.shopping.clearTicked')} variant="ghost" size="sm" icon="trash-outline" onPress={clearTicked} /> : null}
           </View>
           <View style={[styles.progress, { backgroundColor: colors.surfaceMuted }]}>
             <View style={{ width: `${(done / items.length) * 100}%`, backgroundColor: colors.accent, borderRadius: radius.pill }} />
@@ -253,7 +268,7 @@ function ShoppingList() {
                       <Txt variant="subheadStrong" color="textMuted">
                         {formatQuantity(item.quantity, item.unit)}
                       </Txt>
-                      <IconButton icon="close" label={t('plan.shopping.removeItem', { name: item.name })} variant="ghost" size={28} iconSize={15} color={colors.textFaint} onPress={() => removeItem(item.id)} />
+                      <IconButton icon="close" label={t('plan.shopping.removeItem', { name: item.name })} variant="ghost" size={28} iconSize={15} color={colors.textFaint} onPress={() => removeOne(item.id)} />
                     </PressableScale>
                   </View>
                 ))}

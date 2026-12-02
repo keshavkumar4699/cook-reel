@@ -60,7 +60,7 @@ export default function Me() {
       session.setBalance(fresh);
       toast(t('pricing.toasts.restored'), { tone: 'success' });
     } catch (error) {
-      handleApiError(error, 'pricing.errors.restoreFailed');
+      handleApiError(error, 'pricing.errors.restoreFailed', { support: 'restore purchases failed' });
     }
   };
 

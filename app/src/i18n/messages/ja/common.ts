@@ -5,6 +5,8 @@ export default {
   appName: 'CookReel',
   chefName: 'シェフ',
   actions: {
+    undo: '元に戻す',
+    contactSupport: 'サポートに連絡',
     add: '追加',
     back: '戻る',
     cancel: 'キャンセル',
@@ -138,7 +140,14 @@ export default {
     own: 'マイレシピ',
     youtubeVideo: 'YouTube動画',
   },
+  /** Banner while the phone has no connection, and when it comes back. */
+  offline: {
+    title: 'オフラインです',
+    body: 'レシピ・献立・料理モードはそのまま使えます。シェフと取り込みは再接続すると使えるようになります。',
+    back: 'オンラインに戻りました',
+  },
   errors: {
+    speechLimitUntil: '今日のナチュラル音声を使い切りました。{time}に戻ります。それまではスマホの音声で読み上げます。',
     generic: '問題が発生しました。もう一度お試しください。',
     network: 'CookReelに接続できません。インターネット接続を確認してください。',
     timeout: 'いつもより時間がかかっています。接続を確認して、もう一度お試しください。',

@@ -29,6 +29,7 @@ export default {
     mealPrep: 'Meal prep',
   },
   collections: {
+    deleted: '“{name}” deleted',
     /** Chip that opens the new-collection sheet. */
     new: 'New collection',
     /** Button shown while a collection is selected. */

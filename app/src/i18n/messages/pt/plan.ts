@@ -35,7 +35,13 @@ export default {
     searchPlaceholder: 'Buscar nas suas receitas',
     cookLater: 'Cozinhar depois',
   },
+  toasts: {
+    /** Toast with an Undo button after removing a meal from the plan. */
+    removed: 'Removido do seu cardápio',
+  },
   shopping: {
+    itemRemoved: '{name} removido',
+    cleared: plural({ one: '{count} item marcado removido', other: '{count} itens marcados removidos' }),
     addPlaceholder: 'Adicionar um item…',
     progress: plural({ one: '{done} de {count} item', other: '{done} de {count} itens' }),
     clearTicked: 'Limpar marcados',

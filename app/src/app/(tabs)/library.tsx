@@ -20,6 +20,7 @@ import { isHighProtein, isLight, isQuick } from '@/lib/recipes';
 import { useTabBarSpace } from '@/lib/useBottomSpace';
 import { useLibrary } from '@/state/library';
 import { GUTTER, radius, useTheme } from '@/theme';
+import { undoToast } from '@/state/toast';
 
 type Filter = 'all' | 'cookLater' | 'youtube' | 'ai' | 'mine' | 'variations' | 'quick' | 'protein' | 'light' | 'mealprep';
 
@@ -138,8 +139,10 @@ export default function Library() {
             size="sm"
             icon="trash-outline"
             onPress={() => {
-              removeCollection(collection);
+              const name = collectionsMap[collection]?.name ?? '';
+              const putBack = removeCollection(collection);
               setCollection(null);
+              undoToast(t('library.collections.deleted', { name }), putBack, t('common.actions.undo'));
             }}
           />
         </View>

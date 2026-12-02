@@ -16,11 +16,15 @@ interface LibraryState {
   hydrate(): Promise<void>;
   save(recipe: Recipe): Recipe;
   update(id: string, patch: Partial<Recipe> | ((recipe: Recipe) => Partial<Recipe>)): void;
-  remove(id: string): void;
+  /** Deletes a recipe and returns it, so it can be put back. */
+  remove(id: string): Recipe | undefined;
+  /** Puts back a deleted recipe exactly as it was (undo). */
+  restore(recipe: Recipe): void;
   toggleCookLater(id: string): boolean;
   markCooked(id: string): void;
   addCollection(name: string, emoji: string): Collection;
-  removeCollection(id: string): void;
+  /** Deletes a collection; returns a function that puts it and its recipes back (undo). */
+  removeCollection(id: string): () => void;
   toggleInCollection(recipeId: string, collectionId: string): void;
 }
 
@@ -73,11 +77,18 @@ export const useLibrary = create<LibraryState>()((set, get) => ({
   },
 
   remove(id) {
+    const removed = get().recipes[id];
     set((s) => {
       const { [id]: _removed, ...rest } = s.recipes;
       return { recipes: rest };
     });
     void docstore.remove('recipes', id).catch(() => undefined);
+    return removed;
+  },
+
+  restore(recipe) {
+    set((s) => ({ recipes: { ...s.recipes, [recipe.id]: recipe } }));
+    persistRecipe(recipe);
   },
 
   toggleCookLater(id) {
@@ -98,6 +109,8 @@ export const useLibrary = create<LibraryState>()((set, get) => ({
   },
 
   removeCollection(id) {
+    const collection = get().collections[id];
+    const members = Object.values(get().recipes).filter((r) => r.collections.includes(id));
     set((s) => {
       const { [id]: _removed, ...rest } = s.collections;
       return { collections: rest };
@@ -106,6 +119,12 @@ export const useLibrary = create<LibraryState>()((set, get) => ({
     for (const recipe of Object.values(get().recipes)) {
       if (recipe.collections.includes(id)) get().update(recipe.id, { collections: recipe.collections.filter((c) => c !== id) });
     }
+    return () => {
+      if (!collection) return;
+      set((s) => ({ collections: { ...s.collections, [id]: collection } }));
+      void docstore.put('collections', collection).catch(() => undefined);
+      for (const member of members) get().restore(member);
+    };
   },
 
   toggleInCollection(recipeId, collectionId) {

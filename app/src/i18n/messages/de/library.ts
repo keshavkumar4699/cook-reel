@@ -19,6 +19,7 @@ export default {
     mealPrep: 'Meal Prep',
   },
   collections: {
+    deleted: '„{name}“ gelöscht',
     new: 'Neue Sammlung',
     delete: 'Sammlung löschen',
   },

@@ -25,6 +25,7 @@ export default {
     mealPrep: 'تحضير مسبق',
   },
   collections: {
+    deleted: 'حُذفت «{name}»',
     new: 'مجموعة جديدة',
     delete: 'حذف المجموعة',
   },

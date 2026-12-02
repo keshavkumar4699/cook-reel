@@ -31,3 +31,11 @@ export const useToast = create<ToastState>()((set) => ({
 }));
 
 export const toast = (message: string, options?: Parameters<ToastState['show']>[1]) => useToast.getState().show(message, options);
+
+/**
+ * Confirms a destructive action and offers to take it back. Lasts longer than a normal toast so
+ * there is time to react.
+ */
+export function undoToast(message: string, undo: () => void, undoLabel: string) {
+  useToast.getState().show(message, { action: { label: undoLabel, onPress: undo }, durationMs: 6000 });
+}

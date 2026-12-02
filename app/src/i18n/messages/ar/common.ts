@@ -4,6 +4,8 @@ export default {
   appName: 'CookReel',
   chefName: 'شيف',
   actions: {
+    undo: 'تراجع',
+    contactSupport: 'التواصل مع الدعم',
     add: 'إضافة',
     back: 'رجوع',
     cancel: 'إلغاء',
@@ -137,7 +139,14 @@ export default {
     own: 'وصفتك',
     youtubeVideo: 'فيديو على YouTube',
   },
+  /** Banner while the phone has no connection, and when it comes back. */
+  offline: {
+    title: 'أنت غير متصل',
+    body: 'وصفاتك وخطتك ووضع الطبخ تعمل كالمعتاد. يعود شيف والاستيراد عند عودة الاتصال.',
+    back: 'عاد الاتصال',
+  },
   errors: {
+    speechLimitUntil: 'استُخدم الصوت الطبيعي لهذا اليوم. يعود الساعة {time}، وحتى ذلك الحين يستخدم شيف صوت هاتفك.',
     generic: 'حدث خطأ ما. يُرجى المحاولة مرة أخرى.',
     network: 'يتعذّر الوصول إلى CookReel الآن. يُرجى التحقق من الاتصال بالإنترنت.',
     timeout: 'يستغرق هذا وقتًا أطول من المعتاد. يُرجى التحقق من الاتصال والمحاولة مرة أخرى.',

@@ -4,6 +4,8 @@ export default {
   appName: 'CookReel',
   chefName: 'Chef',
   actions: {
+    undo: 'Annulla',
+    contactSupport: 'Contatta il supporto',
     add: 'Aggiungi',
     back: 'Indietro',
     cancel: 'Annulla',
@@ -137,7 +139,14 @@ export default {
     own: 'La tua ricetta',
     youtubeVideo: 'Video YouTube',
   },
+  /** Banner while the phone has no connection, and when it comes back. */
+  offline: {
+    title: 'Sei offline',
+    body: 'Ricette, menu e modalità cucina funzionano ancora. Chef e le importazioni tornano appena ti riconnetti.',
+    back: 'Di nuovo online',
+  },
   errors: {
+    speechLimitUntil: 'Hai usato la voce naturale di oggi. Torna alle {time}; nel frattempo Chef usa la voce del tuo telefono.',
     generic: 'Qualcosa è andato storto. Riprova.',
     network: 'Impossibile raggiungere CookReel in questo momento. Controlla la connessione a internet.',
     timeout: 'Ci sta mettendo più del solito. Controlla la connessione e riprova.',

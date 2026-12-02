@@ -34,7 +34,13 @@ export default {
     searchPlaceholder: 'Cerca nel ricettario',
     cookLater: 'Da cucinare',
   },
+  toasts: {
+    /** Toast with an Undo button after removing a meal from the plan. */
+    removed: 'Tolto dal tuo menu',
+  },
   shopping: {
+    itemRemoved: '{name} rimosso',
+    cleared: plural({ one: '{count} articolo spuntato rimosso', other: '{count} articoli spuntati rimossi' }),
     addPlaceholder: 'Aggiungi un articolo…',
     progress: plural({ one: '{done} di {count} articolo', other: '{done} di {count} articoli' }),
     clearTicked: 'Togli gli spuntati',

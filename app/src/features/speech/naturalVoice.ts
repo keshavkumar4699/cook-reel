@@ -26,6 +26,11 @@ export function naturalVoiceBlocked(): boolean {
   return Date.now() < blockedUntil;
 }
 
+/** When the daily natural-voice allowance comes back (the server counts days in UTC). */
+export function naturalVoiceReturnsAt(): Date {
+  return new Date(nextUtcMidnight());
+}
+
 function nextUtcMidnight(): number {
   const now = new Date();
   return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);

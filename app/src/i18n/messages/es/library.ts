@@ -18,6 +18,7 @@ export default {
     mealPrep: 'Para la semana',
   },
   collections: {
+    deleted: '«{name}» eliminada',
     new: 'Nueva colección',
     delete: 'Eliminar colección',
   },

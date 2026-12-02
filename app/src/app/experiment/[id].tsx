@@ -111,7 +111,7 @@ export default function Experiment() {
       setBalance(res.balance);
       setResult(res);
     } catch (error) {
-      if (!abortRef.current.signal.aborted) handleApiError(error);
+      if (!abortRef.current.signal.aborted) handleApiError(error, 'common.errors.generic', { retry: () => void run() });
     } finally {
       setLoading(false);
     }

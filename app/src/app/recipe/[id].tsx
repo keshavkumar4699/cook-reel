@@ -22,7 +22,6 @@ import { Sheet } from '@/components/ui/Sheet';
 import { Stepper } from '@/components/ui/Stepper';
 import { TextField } from '@/components/ui/TextField';
 import { Txt } from '@/components/ui/Text';
-import { confirm } from '@/lib/confirm';
 import { t } from '@/i18n';
 import { formatDecimal, joinFacts } from '@/i18n/format';
 import { Trans } from '@/i18n/Trans';
@@ -34,7 +33,7 @@ import { nutritionFor } from '@/lib/scale';
 import { useKitchen } from '@/state/kitchen';
 import { useLibrary, useRecipe } from '@/state/library';
 import { useProfile } from '@/state/profile';
-import { toast } from '@/state/toast';
+import { toast, undoToast } from '@/state/toast';
 import { GUTTER, radius, shadow, useTheme } from '@/theme';
 
 const HERO = 340;
@@ -77,6 +76,7 @@ export default function RecipeDetail() {
   const recipesMap = useLibrary((s) => s.recipes);
   const update = useLibrary((s) => s.update);
   const remove = useLibrary((s) => s.remove);
+  const restore = useLibrary((s) => s.restore);
   const toggleCookLater = useLibrary((s) => s.toggleCookLater);
   const addRecipesToShopping = useKitchen((s) => s.addRecipesToShopping);
 
@@ -137,17 +137,11 @@ export default function RecipeDetail() {
     });
   };
   const share = () => void Share.share({ message: recipeToText(recipe), title: recipe.title }).catch(() => undefined);
-  const del = async () => {
-    const ok = await confirm({
-      title: t('recipe.deleteConfirm.title'),
-      message: t('recipe.deleteConfirm.message'),
-      confirmLabel: t('common.actions.delete'),
-      destructive: true,
-    });
-    if (!ok) return;
-    remove(recipe.id);
-    toast(t('recipe.toasts.deleted'));
+  // No "are you sure?" dialog: deleting is instant and can be undone from the toast.
+  const del = () => {
+    const removed = remove(recipe.id);
     router.back();
+    if (removed) undoToast(t('recipe.toasts.deleted'), () => restore(removed), t('common.actions.undo'));
   };
 
   return (
@@ -389,7 +383,7 @@ export default function RecipeDetail() {
           <MenuItem icon="calendar-outline" label={t('recipe.menu.addToPlan')} onPress={closeMenu(() => setPlanning(true))} />
           <MenuItem icon="cart-outline" label={t('recipe.menu.addToShopping')} onPress={closeMenu(addToShopping)} />
           <MenuItem icon="share-outline" label={t('recipe.menu.share')} onPress={closeMenu(share)} />
-          <MenuItem icon="trash-outline" label={t('recipe.menu.delete')} danger onPress={closeMenu(() => void del())} />
+          <MenuItem icon="trash-outline" label={t('recipe.menu.delete')} danger onPress={closeMenu(del)} />
         </View>
       </Sheet>
       <AddToPlanSheet recipe={recipe} visible={planning} onClose={() => setPlanning(false)} />

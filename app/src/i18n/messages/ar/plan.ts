@@ -48,7 +48,13 @@ export default {
     searchPlaceholder: 'بحث في مكتبتك',
     cookLater: 'للطبخ لاحقًا',
   },
+  toasts: {
+    /** Toast with an Undo button after removing a meal from the plan. */
+    removed: 'أُزيل من خطتك',
+  },
   shopping: {
+    itemRemoved: 'أُزيل {name}',
+    cleared: plural({ zero: 'لم يُحذف أي عنصر', one: 'حُذف عنصر واحد مؤشَّر', two: 'حُذف عنصران مؤشَّران', few: 'حُذفت {count} عناصر مؤشَّرة', many: 'حُذف {count} عنصرًا مؤشَّرًا', other: 'حُذف {count} عنصر مؤشَّر' }),
     addPlaceholder: 'إضافة عنصر…',
     progress: plural({
       zero: '{done} من {count}',

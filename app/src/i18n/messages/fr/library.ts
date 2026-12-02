@@ -19,6 +19,7 @@ export default {
     mealPrep: 'Batch cooking',
   },
   collections: {
+    deleted: '« {name} » supprimée',
     new: 'Nouvelle collection',
     delete: 'Supprimer la collection',
   },

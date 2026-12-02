@@ -148,7 +148,7 @@ export default function YouTubeImport() {
       setPhase({ kind: 'working', status: res.status });
       poll(res.id);
     } catch (error) {
-      handleApiError(error);
+      handleApiError(error, 'common.errors.generic', { retry: () => void start() });
     } finally {
       setStarting(false);
     }

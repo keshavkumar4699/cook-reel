@@ -19,6 +19,7 @@ export default {
     mealPrep: 'Marmita',
   },
   collections: {
+    deleted: '“{name}” excluída',
     new: 'Nova coleção',
     delete: 'Excluir coleção',
   },

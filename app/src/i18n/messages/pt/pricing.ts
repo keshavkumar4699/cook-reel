@@ -3,6 +3,8 @@ import { plural } from '../../catalog';
 /** Tela de planos e créditos. Os créditos pagam os recursos de IA; salvar e cozinhar é sempre grátis. */
 export default {
   hero: {
+    needs: plural({ one: 'Isto precisa de {count} crédito e você tem {have}.', other: 'Isto precisa de {count} créditos e você tem {have}.' }),
+    refills: 'Os créditos do seu plano renovam em {date}.',
     title: 'Cozinhe mais com o Chef',
     notEnough: 'Créditos insuficientes',
     outOfCredits: 'Seus créditos acabaram',

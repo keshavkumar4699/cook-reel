@@ -18,6 +18,7 @@ export default {
     mealPrep: 'Meal prep',
   },
   collections: {
+    deleted: '«{name}» eliminata',
     new: 'Nuova raccolta',
     delete: 'Elimina raccolta',
   },

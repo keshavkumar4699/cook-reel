@@ -2,6 +2,8 @@ import { plural } from '../../catalog';
 
 export default {
   hero: {
+    needs: plural({ one: 'Esto necesita {count} crédito y tienes {have}.', other: 'Esto necesita {count} créditos y tienes {have}.' }),
+    refills: 'Los créditos de tu plan se renuevan el {date}.',
     title: 'Cocina más con Chef',
     notEnough: 'No tienes créditos suficientes',
     outOfCredits: 'Te has quedado sin créditos',
